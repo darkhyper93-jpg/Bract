@@ -49,7 +49,7 @@ const QUESTION_NOT_ANSWERED = 'La pregunta todavía no fue respondida';
 
 // ---- Mappers Prisma → contrato @bract/shared ------------------------------
 // DECISIÓN: cast de enum Prisma → enum compartido (mismatch nominal de TS); mismo patrón que
-// role/status/type en el resto de los services (ver napkin / error.md).
+// role/status/type en el resto de los services (ver docs/LECCIONES.md / error.md).
 
 // DECISIÓN: `options` se persiste como Json (snapshot autoritativo). Al leer, Prisma lo tipa como
 // JsonValue → cast al tipo del contrato (se validó al generar; no se re-valida en lectura).
