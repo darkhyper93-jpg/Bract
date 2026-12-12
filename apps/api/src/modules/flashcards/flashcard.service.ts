@@ -29,7 +29,7 @@ const NO_CARDS_GENERATED = 'No se pudieron generar flashcards (IA no disponible)
 
 // ---- Mappers Prisma → contrato @bract/shared ------------------------------
 // DECISIÓN: cast de enum Prisma → enum compartido (mismatch nominal de TS); mismo patrón
-// que role/status en auth.service y type en notification.service (ver napkin / error.md).
+// que role/status en auth.service y type en notification.service (ver docs/LECCIONES.md / error.md).
 
 function toFlashcard(f: PrismaFlashcard): Flashcard {
   return {

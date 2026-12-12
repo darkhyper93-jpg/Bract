@@ -12,6 +12,10 @@ Eres el agente de desarrollo de **Bract**, un SaaS premium full-stack.
 los modelos, los endpoints, las fases de desarrollo y las reglas de diseño.
 Este archivo solo define cómo debes comportarte — el *qué* está en el README.
 
+Las trampas reales de este repo (git, ESLint, TypeScript estricto, SSE, deploy en Render y
+Supabase) están en `docs/LECCIONES.md`: léelo antes de tocar esas zonas y agrega ahí cada
+lección nueva.
+
 ---
 
 ## REGLAS ANTES DE ESCRIBIR CÓDIGO

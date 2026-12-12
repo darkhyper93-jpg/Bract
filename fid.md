@@ -1,9 +1,9 @@
 # FID — Snapshot de handoff (Bract)
-> Agente J (Gamificación v1) — COMPLETO en branch `agente-j-gamificacion`, NO mergeada (pendiente revisión + ff-only a main) · Retomar en: repo Bract (darkhyper93-jpg/Bract)
+> Agente J (Gamificación v1) — COMPLETO y mergeado en `main` (`apps/api/src/modules/gamification/`) · Retomar en: repo Bract (darkhyper93-jpg/Bract)
 
 ## ESTADO REAL (jun 2026) — leer esto primero, lo de abajo quedó viejo
 
-**Agente J — Gamificación v1 (branch `agente-j-gamificacion`, NO mergeada — pendiente ff-only a main).**
+**Agente J — Gamificación v1 (mergeada en `main`).**
 La Home (§8.11) pasa a ser TABLERO DE JUEGO: nivel + barra de XP, racha perdonadora, misiones diarias y "jefe del día" (el tema más flojo de I-2), 100% determinista (sin IA → free-tier-safe). Premia aprender de verdad (dominio/retención), NUNCA actividad vacía. Plan en `docs/plans/gamificacion.md`. Seis fases supervisadas, todas commiteadas:
 - **F0** spec-first: README §3.7 (3 modelos + 3 enums), §5.5 (`GET /gamification/summary`), §8.11 (Home gamificada), §9.2 (tokens de acento de juego), Fase 19 + marca J en IDEAS_POST_MVP.
 - **F1** `@bract/shared`: `types/gamification.types.ts` + lib pura compartida `lib/gamification.xp.ts` (`levelForXp` curva `round(50·n^1.6)`; el `level` NO es columna, deriva de `totalXp` → sin drift). front y back coinciden.
@@ -101,7 +101,7 @@ flowchart LR
 
 **Decisiones técnicas clave (detalle en error.md):** Session pooler 5432 no 6543 (6543 no soporta DDL); enums Prisma↔shared casteados en el service; merge directo a main (no PR, lint del PR roto); `db push` manual (no migrations); exports condicionales en @bract/shared (node→dist, bundler→src); IA = Gemini free tier vía @google/genai (NO @google/generative-ai, EOL nov-2025), modelos gemini-2.5-flash-lite (gen) y gemini-2.5-flash (chat); chat sin # ni *, bullets con `·`.
 
-**Docs autoritativos:** `PLAN_AGENTES.md`, `error.md`, `IDEAS_POST_MVP.md` (I, I-2, J gamificación con codex.io de referencia, Temario), `MENSAJES_AGENTES.md`, `git log`.
+**Docs autoritativos:** `PLAN_AGENTES.md`, `error.md`, `IDEAS_POST_MVP.md` (I, I-2, J gamificación con codex.io de referencia, Temario), `docs/archivo/MENSAJES_AGENTES.md` (archivado: los agentes A–J ya terminaron), `git log`.
 
 ---
 > Para retomar: pegá este archivo al inicio de un chat nuevo. Verificá el estado real contra `git log` y los docs antes de actuar. El próximo mensaje al agente es el kickoff de F3 (lib/ai → generateQuiz).
